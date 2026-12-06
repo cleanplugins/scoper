@@ -136,6 +136,16 @@ The shipper never contains `composer.json` or `composer.lock`. Composer's own au
 
 The staged tree is copied to `<artifacts>/snapshot` before removals. The snapshot stays there for verification and diffing and is replaced by the next build. A reference in the shipped tree to a class or function provided only by a dev dependency fails the build, because `composer install --no-dev` would not ship it. String literals are scanned too, but only for declared dev-only symbols: a namespace-shaped string such as a hook name does not fail the build.
 
+### Scoping
+
+Only symbol name byte ranges are replaced, so line numbers and formatting stay identical to the source. A `use` of a renamed global symbol keeps its local name with an explicit alias, because PHP binds the last segment of an import:
+
+```php
+use Legacy_Thing; // becomes use Vendor_Build_Legacy_Thing as Legacy_Thing;
+```
+
+Short references such as `new Legacy_Thing()` therefore keep resolving. A namespaced import only gains the prefix — `use Acme\Library\Thing;` becomes `use Vendor\Build\Acme\Library\Thing;` — so it needs no alias.
+
 ## Configuration
 
 All settings live under `extra.scoper`. Other locations, including the retired `extra.build` key, are rejected.

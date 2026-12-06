@@ -90,7 +90,39 @@ final class Rewriter extends NodeVisitorAbstract
             ++$this->absoluteDepth;
 
             foreach ($node->uses as $use) {
-                $this->name($use->name);
+                $import = $use->name->toString();
+
+                if (str_starts_with($import, $this->prefix . '\\')) {
+                    continue;
+                }
+
+                $resolved = $this->symbols->resolve($import);
+
+                if ($resolved === null) {
+                    continue;
+                }
+
+                $alias = $use->getAlias()->toString();
+
+                // PHP binds the last segment of an import, so only a rename that changes it needs an alias.
+                if (substr((string) strrchr('\\' . $resolved, '\\'), 1) === $alias) {
+                    $this->name($use->name);
+
+                    continue;
+                }
+
+                if ($this->verify) {
+                    $this->survivors[] = $import;
+
+                    continue;
+                }
+
+                $this->edits[] = [
+                    'start' => $use->name->getStartFilePos(),
+                    'end' => ($use->alias ?? $use->name)->getEndFilePos(),
+                    'from' => $import,
+                    'to' => $resolved . ' as ' . $alias,
+                ];
             }
 
             return null;
