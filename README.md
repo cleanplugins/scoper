@@ -109,6 +109,7 @@ vendor/bin/scoper scoper:build --release
 | Option          | Description                                                                     |
 | --------------- | ------------------------------------------------------------------------------- |
 | `--release`     | Also write `releases/<release.name>-<version>.zip`.                             |
+| `--allow-dirty` | Package uncommitted changes for a local release; used with `--release`.         |
 | `--no-assets`   | Reuse the existing `dist` directory instead of running the asset command.       |
 | `--stream`      | Stream asset and Composer output to the terminal as it runs.                    |
 | `-v`            | Print the aligned detail sections and unmatched policy entries for every phase.  |
@@ -264,7 +265,7 @@ Scoper reads only the first 8 KB of `plugin_file`, normalizes CR line endings, a
 
 The archive is named `<name>-<version>.zip`. If neither `plugin_file` nor a composer `version` is available, no version suffix is added.
 
-Set `SCOPER_ALLOW_DIRTY=1` to package uncommitted changes for a local snapshot. Without it, `--release` requires a clean Git working tree.
+Pass `--allow-dirty` to package uncommitted changes for a local snapshot. `SCOPER_ALLOW_DIRTY=1` still works as a fallback. Without either, `--release` requires a clean Git working tree.
 
 ## Assets
 

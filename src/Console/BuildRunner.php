@@ -23,6 +23,7 @@ final class BuildRunner
         $command->addOption('no-assets', null, InputOption::VALUE_NONE, 'Skip the asset command and use the existing dist directory');
         $command->addOption('stream', null, InputOption::VALUE_NONE, 'Stream composer and asset output to the terminal');
         $command->addOption('release', null, InputOption::VALUE_NONE, 'Also write a release zip');
+        $command->addOption('allow-dirty', null, InputOption::VALUE_NONE, 'Package uncommitted changes for a local release');
     }
 
     public function run(InputInterface $input, OutputInterface $output, ?string $projectDir = null): int
@@ -34,7 +35,7 @@ final class BuildRunner
 
         try {
             $config = Config::load($projectDir);
-            $builder = new Builder($config, $reporter, new Filesystem($config->projectDir), (bool) $input->getOption('no-assets'), (bool) $input->getOption('stream'));
+            $builder = new Builder($config, $reporter, new Filesystem($config->projectDir), (bool) $input->getOption('no-assets'), (bool) $input->getOption('stream'), (bool) $input->getOption('allow-dirty'));
             $builder->build((bool) $input->getOption('release'));
 
             return Command::SUCCESS;

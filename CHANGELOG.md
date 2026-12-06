@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Added
+
+- `--allow-dirty` lets `--release` package uncommitted changes for a local snapshot. `SCOPER_ALLOW_DIRTY=1` remains as a fallback.
+
 ### Fixed
 
 - A `use` of a renamed global class, function or constant now keeps its local name with an explicit `as` alias, so short references in the file keep resolving. Before, `use Less_Parser;` became `use Vendor_Build_Less_Parser;`, which bound a different name and failed only at runtime.

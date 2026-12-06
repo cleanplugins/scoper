@@ -41,7 +41,7 @@ final class Builder
 {
     private bool $snapshotCaptured = false;
 
-    public function __construct(private readonly Config $config, private readonly Reporter $reporter, private readonly Filesystem $files, private readonly bool $noAssets = false, private readonly bool $stream = false) {}
+    public function __construct(private readonly Config $config, private readonly Reporter $reporter, private readonly Filesystem $files, private readonly bool $noAssets = false, private readonly bool $stream = false, private readonly bool $allowDirty = false) {}
 
     public function build(bool $package): BuildResult
     {
@@ -411,13 +411,13 @@ final class Builder
             return;
         }
 
-        $allowed = Format::enabled(getenv('SCOPER_ALLOW_DIRTY'));
+        $allowed = $this->allowDirty || Format::enabled(getenv('SCOPER_ALLOW_DIRTY'));
 
         if (!$allowed) {
-            throw new ScoperException('The working tree has uncommitted changes; a release must be traceable to a commit.', ['Commit first, or set SCOPER_ALLOW_DIRTY=1 for a local snapshot.']);
+            throw new ScoperException('The working tree has uncommitted changes; a release must be traceable to a commit.', ['Commit first, or pass --allow-dirty for a local snapshot.']);
         }
 
-        $this->reporter->warn('packaging uncommitted changes (SCOPER_ALLOW_DIRTY=1)');
+        $this->reporter->warn('packaging uncommitted changes (' . ($this->allowDirty ? '--allow-dirty' : 'SCOPER_ALLOW_DIRTY=1') . ')');
     }
 
     private function isClean(ProcessRunner $runner): bool
