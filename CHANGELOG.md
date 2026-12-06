@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+## 0.3.2 - 2026-12-06
+
 ### Added
 
 - `--allow-dirty` lets `--release` package uncommitted changes for a local snapshot. `SCOPER_ALLOW_DIRTY=1` remains as a fallback.
