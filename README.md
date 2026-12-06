@@ -27,7 +27,7 @@ Most scopers parse and reprint every PHP file. Scoper replaces only the name byt
 
 ## Requirements
 
-- PHP 8.3 or newer
+- PHP 8.2 or newer
 - Composer 2
 - `ext-json`, `ext-tokenizer`, `ext-zip`
 - Node/npm only if the project config declares an asset command
@@ -311,7 +311,7 @@ Probes run only for packages present in the staged tree. The file is still check
 ```yaml
 - uses: shivammathur/setup-php@v2
   with:
-      php-version: '8.3'
+      php-version: '8.2'
       extensions: zip
 - run: composer install --no-interaction --no-progress
 - run: composer scoper:build --release
@@ -343,7 +343,7 @@ Packagist publishes a release as soon as the tag is pushed, whether or not CI on
 
 1. Pick the version. Before 1.0, a breaking config or behaviour change bumps the minor (`0.3.0`); a fix bumps the patch.
 2. Set `extra.branch-alias.dev-main` in `composer.json` to the next `X.Y.x-dev` and commit it. The tag must contain its own alias, so never bump the alias after tagging. For a patch where the alias already matches, there is nothing to change.
-3. Update this README: config tables, probe examples, behaviour changes and a migration note for breaking changes.
+3. Update this README (config tables, probe examples, behaviour changes and a migration note for breaking changes) and add the release's entries to [CHANGELOG.md](CHANGELOG.md).
 4. Run `composer validate --strict --no-check-publish` and `composer test`.
 5. Push `main` and wait for green CI on Ubuntu and Windows.
 6. Tag and push:

@@ -16,7 +16,7 @@ use Throwable;
 /**
  * A compact, unambiguous build report:
  *
- *     scoper · build · PHP 8.3.30
+ *     scoper · build · PHP 8.2.36
  *
  *     ✔ Prerequisites in 0.00s · prefix Vendor\Package\
  *
