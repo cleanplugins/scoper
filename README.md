@@ -354,10 +354,10 @@ Packagist publishes a release as soon as the tag is pushed, whether or not CI on
 
 1. Pick the version. Before 1.0, a breaking config or behaviour change bumps the minor (`0.3.0`); a fix bumps the patch.
 2. Set `extra.branch-alias.dev-main` in `composer.json` to the next `X.Y.x-dev` and commit it. The tag must contain its own alias, so never bump the alias after tagging. For a patch where the alias already matches, there is nothing to change.
-3. Update this README (config tables, probe examples, behaviour changes and a migration note for breaking changes) and add the release's entries to [CHANGELOG.md](CHANGELOG.md).
+3. Update this README (config tables, probe examples, behaviour changes and a migration note for breaking changes) and move the release's entries to `## X.Y.Z - YYYY-MM-DD` in [CHANGELOG.md](CHANGELOG.md), leaving `## Unreleased` empty. Commit this before tagging.
 4. Run `composer validate --strict --no-check-publish` and `composer test`.
 5. Push `main` and wait for green CI on Ubuntu and Windows.
-6. Tag and push:
+6. Tag and push the release commit that contains the changelog section:
 
    ```bash
    git tag -a X.Y.Z -m "X.Y.Z"
@@ -365,6 +365,8 @@ Packagist publishes a release as soon as the tag is pushed, whether or not CI on
    ```
 
 7. Do not change shipped code, the manifest or this README after the tag. Release the next patch instead, and never move a published tag.
+
+A release tag must contain its changelog section. If `CHANGELOG.md` still has `## Unreleased` at the top, the release is not ready: move the entries under `## X.Y.Z - YYYY-MM-DD`, commit, and only then tag. Packagist publishes the tag immediately, and a pushed tag cannot be moved, so a missing section cannot be fixed in place.
 
 ## License
 
