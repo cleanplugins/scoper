@@ -89,7 +89,7 @@ foreach ($roots as $root) {
             continue;
         }
 
-        $contents = (string) file_get_contents($full);
+        $contents = scoper_without_comments((string) file_get_contents($full));
 
         if (preg_match('/^namespace\s+([^;]+);/m', $contents, $namespace) !== 1) {
             $namespace = ['', ''];
@@ -240,6 +240,24 @@ if ($ownImports === []) {
 }
 
 fwrite(STDOUT, json_encode(['checks' => $checks, 'failures' => $failures, 'lines' => $lines], JSON_UNESCAPED_SLASHES) ?: '{}');
+
+/** Removes comments while keeping their newlines, so the declaration regex cannot read them. */
+function scoper_without_comments(string $contents): string
+{
+    $stripped = '';
+
+    foreach (PhpToken::tokenize($contents) as $token) {
+        if ($token->is([T_COMMENT, T_DOC_COMMENT])) {
+            $stripped .= str_repeat("\n", substr_count($token->text, "\n"));
+
+            continue;
+        }
+
+        $stripped .= $token->text;
+    }
+
+    return $stripped;
+}
 
 /** @return list<string> */
 function scoper_php_files(string $path): array

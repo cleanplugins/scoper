@@ -107,6 +107,24 @@ final class VerifierProbesTest extends TestCase
         self::fail('Expected the verifier to fail');
     }
 
+    public function testIgnoresClassLikeDeclarationsInsideComments(): void
+    {
+        $config = $this->config();
+        $this->buildTree();
+        $this->write('build/vendor/acme/library/src/import.php', <<<'PHP'
+        <?php
+
+        /*
+        class Less_Visitor_import extends Less_VisitorReplacing{
+        }
+        */
+        PHP);
+
+        $result = (new Verifier($config, new Filesystem($this->tmp)))->run();
+
+        self::assertGreaterThan(0, $result->checks);
+    }
+
     private function buildTree(): void
     {
         $this->write('build/vendor/autoload.php', <<<'PHP'
