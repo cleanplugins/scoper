@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Fixed
+
+- A `use` of a renamed global class, function or constant now keeps its local name with an explicit `as` alias, so short references in the file keep resolving. Before, `use Less_Parser;` became `use Vendor_Build_Less_Parser;`, which bound a different name and failed only at runtime.
+- The verification scan ignores class-like declarations inside comments, so a comment such as `/* class Foo */` no longer fails the build as "declared but not loadable".
+
 ## 0.3.1 - 2026-12-06
 
 ### Changed
